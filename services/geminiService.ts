@@ -89,7 +89,7 @@ const responseSchema: Schema = {
 };
 
 export const generateMealPlan = async (user: UserProfile, analysis: AnalysisResult): Promise<MealPlanResponse> => {
-  const apiKey = process.env.GOOGLE_API_KEY;
+  const apiKey = import.meta.env.VITE_GEMINI_API_KEY;
   if (!apiKey) throw new Error("API Key not found");
 
   const ai = new GoogleGenAI({ apiKey });
@@ -173,7 +173,7 @@ export const generateMealPlan = async (user: UserProfile, analysis: AnalysisResu
 };
 
 export const refineMealPlan = async (currentPlan: MealPlanResponse, userProfile: UserProfile, feedback: string): Promise<MealPlanResponse> => {
-    const apiKey = process.env.GOOGLE_API_KEY;
+    const apiKey = import.meta.env.VITE_GEMINI_API_KEY;
     if (!apiKey) throw new Error("API Key not found");
   
     const ai = new GoogleGenAI({ apiKey });
@@ -225,7 +225,7 @@ export const refineMealPlan = async (currentPlan: MealPlanResponse, userProfile:
   };
 
 export const generateAlternativeMeal = async (originalMeal: Meal, userProfile: UserProfile, suggestedName?: string): Promise<Meal> => {
-  const apiKey = process.env.GOOGLE_API_KEY;
+  const apiKey = import.meta.env.VITE_GEMINI_API_KEY;
   if (!apiKey) throw new Error("API Key not found");
 
   const ai = new GoogleGenAI({ apiKey });
@@ -279,7 +279,7 @@ export const generateAlternativeMeal = async (originalMeal: Meal, userProfile: U
 
 // --- AI ASSISTANT CHAT FUNCTION ---
 export const askAiAssistant = async (userMessage: string, history: { role: string, text: string }[], userDietType?: string): Promise<string> => {
-  const apiKey = process.env.GOOGLE_API_KEY;
+  const apiKey = import.meta.env.VITE_GEMINI_API_KEY;
   if (!apiKey) throw new Error("API Key not found");
 
   const ai = new GoogleGenAI({ apiKey });
