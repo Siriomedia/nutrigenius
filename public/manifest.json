@@ -1,18 +1,19 @@
 {
-  "short_name": "NutriGenius AI",
+  "short_name": "NutriGenius",
   "name": "NutriGenius AI - Smart Meal Planner",
+  "description": "Il tuo pianificatore nutrizionale completo potenziato dall'IA.",
   "icons": [
     {
       "src": "/app-icon.png",
       "type": "image/png",
       "sizes": "192x192",
-      "purpose": "any maskable"
+      "purpose": "any"
     },
     {
       "src": "/app-icon.png",
       "type": "image/png",
       "sizes": "512x512",
-      "purpose": "any maskable"
+      "purpose": "any"
     }
   ],
   "start_url": "/",
